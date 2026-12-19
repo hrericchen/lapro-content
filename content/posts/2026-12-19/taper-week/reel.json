@@ -1,0 +1,58 @@
+{
+  "type": "reel",
+  "slug": "taper-week",
+  "voice": "af_heart",
+  "fps": 30,
+  "segments": [
+    {
+      "kind": "hook",
+      "footage": "starting-block.mp4", "trim": 1.5,
+      "vo": "Your fastest race starts with less swimming.",
+      "title": "your fastest race starts with less swimming.",
+      "sfx": [{"name": "splash", "at": 0}]
+    },
+    {
+      "kind": "kinetic",
+      "ground": "paper",
+      "vo": "A meta-analysis of taper studies found the sweet spot. About two weeks, with forty-one to sixty percent less volume.",
+      "words": ["taper", "2 weeks", "41–60% less"],
+      "source": "Bosquet et al., Med Sci Sports Exerc 2007",
+      "sfx": [{"name": "whoosh", "each_word": true}]
+    },
+    {
+      "kind": "list",
+      "ground": "paper",
+      "vo": "Cut the volume. Keep the race pace. Keep showing up. And log every split.",
+      "items": ["cut the volume", "keep race pace", "keep showing up", "log every split"],
+      "sfx": [{"name": "tick", "each_item": true}]
+    },
+    {
+      "kind": "proof",
+      "footage": [
+        {"file": "freestyle.mp4", "trim": 2},
+        {"file": "underwater.mp4", "trim": 4},
+        {"file": "dive.mp4", "trim": 0.5},
+        {"file": "top-view-lanes.mp4", "trim": 6}
+      ],
+      "vo": "Before Sydney two thousand, Olympic swimmers got two point five seven percent faster in their final three weeks. Women, one point seven eight.",
+      "captions": ["before sydney 2000,", "olympic swimmers got", "2.57% faster", "in their final 3 weeks.", "women: 1.78%."],
+      "source": "Mujika, Padilla & Pyne, Int J Sports Med 2002"
+    },
+    {
+      "kind": "app",
+      "screenshot": "progress-100-back.png",
+      "vo": "LAPRO shows you if your taper worked.",
+      "captions": ["lapro shows you", "if your taper worked."],
+      "note": "sample data",
+      "sfx": [{"name": "click", "at": 0.4}]
+    },
+    {
+      "kind": "end",
+      "vo": "LAPRO. For swimmers who race.",
+      "line": "for swimmers who race.",
+      "url": "lapro.fit"
+    }
+  ],
+  "caption": "less swimming, faster racing.\n\nsources: Bosquet et al. 2007, Mujika, Padilla & Pyne 2002.\n\n(lapro)\n\n#swimming #swimtraining #taper #competitiveswimming #swimmer",
+  "music": "none (user adds their own in Instagram)"
+}

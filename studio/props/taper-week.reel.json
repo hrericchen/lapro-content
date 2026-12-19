@@ -1,0 +1,193 @@
+{
+  "fps": 30,
+  "durationInFrames": 872,
+  "segments": [
+    {
+      "kind": "hook",
+      "footage": "taper-week/starting-block.mp4",
+      "trim": 45,
+      "title": "your fastest race starts with less swimming.",
+      "from": 0,
+      "duration": 75,
+      "vo": "taper-week/vo_0.wav",
+      "sfx": [
+        {
+          "src": "sfx/splash.wav",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "kind": "kinetic",
+      "ground": "paper",
+      "words": [
+        {
+          "text": "taper",
+          "from": 0,
+          "duration": 47
+        },
+        {
+          "text": "2 weeks",
+          "from": 47,
+          "duration": 65
+        },
+        {
+          "text": "41–60% less",
+          "from": 112,
+          "duration": 103
+        }
+      ],
+      "source": "Bosquet et al., Med Sci Sports Exerc 2007",
+      "from": 75,
+      "duration": 226,
+      "vo": "taper-week/vo_1.wav",
+      "sfx": [
+        {
+          "src": "sfx/whoosh.wav",
+          "at": 0
+        },
+        {
+          "src": "sfx/whoosh.wav",
+          "at": 47
+        },
+        {
+          "src": "sfx/whoosh.wav",
+          "at": 112
+        }
+      ]
+    },
+    {
+      "kind": "list",
+      "ground": "paper",
+      "items": [
+        "cut the volume",
+        "keep race pace",
+        "keep showing up",
+        "log every split"
+      ],
+      "from": 301,
+      "duration": 145,
+      "vo": "taper-week/vo_2.wav",
+      "sfx": [
+        {
+          "src": "sfx/tick.wav",
+          "at": 0
+        },
+        {
+          "src": "sfx/tick.wav",
+          "at": 32
+        },
+        {
+          "src": "sfx/tick.wav",
+          "at": 65
+        },
+        {
+          "src": "sfx/tick.wav",
+          "at": 100
+        }
+      ],
+      "steps": [
+        0,
+        32,
+        65,
+        100
+      ]
+    },
+    {
+      "kind": "proof",
+      "footage": [
+        {
+          "src": "taper-week/freestyle.mp4",
+          "trim": 60,
+          "from": 0,
+          "duration": 69
+        },
+        {
+          "src": "taper-week/underwater.mp4",
+          "trim": 120,
+          "from": 69,
+          "duration": 69
+        },
+        {
+          "src": "taper-week/dive.mp4",
+          "trim": 15,
+          "from": 138,
+          "duration": 69
+        },
+        {
+          "src": "taper-week/top-view-lanes.mp4",
+          "trim": 180,
+          "from": 207,
+          "duration": 69
+        }
+      ],
+      "captions": [
+        {
+          "text": "before sydney 2000,",
+          "from": 0,
+          "duration": 58
+        },
+        {
+          "text": "olympic swimmers got",
+          "from": 58,
+          "duration": 61
+        },
+        {
+          "text": "2.57% faster",
+          "from": 119,
+          "duration": 37
+        },
+        {
+          "text": "in their final 3 weeks.",
+          "from": 156,
+          "duration": 70
+        },
+        {
+          "text": "women: 1.78%.",
+          "from": 226,
+          "duration": 40
+        }
+      ],
+      "source": "Mujika, Padilla & Pyne, Int J Sports Med 2002",
+      "from": 446,
+      "duration": 276,
+      "vo": "taper-week/vo_3.wav",
+      "sfx": []
+    },
+    {
+      "kind": "app",
+      "screenshot": "taper-week/progress-100-back.png",
+      "captions": [
+        {
+          "text": "lapro shows you",
+          "from": 0,
+          "duration": 25
+        },
+        {
+          "text": "if your taper worked.",
+          "from": 25,
+          "duration": 34
+        }
+      ],
+      "note": "sample data",
+      "from": 722,
+      "duration": 75,
+      "vo": "taper-week/vo_4.wav",
+      "sfx": [
+        {
+          "src": "sfx/click.wav",
+          "at": 12
+        }
+      ]
+    },
+    {
+      "kind": "end",
+      "line": "for swimmers who race.",
+      "url": "lapro.fit",
+      "from": 797,
+      "duration": 75,
+      "vo": "taper-week/vo_5.wav",
+      "sfx": []
+    }
+  ]
+}

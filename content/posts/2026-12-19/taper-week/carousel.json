@@ -1,0 +1,134 @@
+{
+  "type": "carousel",
+  "slug": "taper-week",
+  "header": "DEC 2026 · LAPRO · TAPER SCIENCE",
+  "slides": [
+    {
+      "kind": "cover",
+      "kicker": "the art of",
+      "headline": [
+        "taper",
+        "*week*"
+      ],
+      "illustration": "butterfly-engraved.png",
+      "subline": "with LAPRO · for swimmers who race",
+      "footer": [
+        "2 weeks",
+        "41–60% less",
+        "same speed"
+      ]
+    },
+    {
+      "kind": "stats",
+      "headline": "less volume, *faster* swims",
+      "stats": [
+        {
+          "value": "41–60%",
+          "accent": true,
+          "icon": "stopwatch",
+          "meaning": "less training volume, over about 2 weeks, keeping intensity",
+          "source": "Bosquet et al., Med Sci Sports Exerc 2007 · meta-analysis"
+        },
+        {
+          "value": "2.57%",
+          "accent": false,
+          "icon": "trophy",
+          "meaning": "faster for men (1.78% for women) after the final 3 weeks before Sydney 2000",
+          "source": "Mujika, Padilla & Pyne, Int J Sports Med 2002"
+        },
+        {
+          "value": "~1%",
+          "accent": false,
+          "icon": "flag",
+          "meaning": "a year is what Olympic swimmers needed to stay in medal contention",
+          "source": "Pyne, Trewin & Hopkins, J Sports Sci 2004"
+        }
+      ],
+      "footer": [
+        "cut the yards",
+        "keep the speed",
+        "race fast"
+      ]
+    },
+    {
+      "kind": "list",
+      "headline": "the *4-rule* taper",
+      "items": [
+        {
+          "text": "cut volume by 41–60%",
+          "note": "Bosquet et al. 2007",
+          "icon": "lanes"
+        },
+        {
+          "text": "keep race-pace work in",
+          "note": "intensity stays the same · Bosquet et al. 2007",
+          "icon": "stopwatch"
+        },
+        {
+          "text": "keep showing up",
+          "note": "cut frequency 20% at most · Mujika & Padilla 2003",
+          "icon": "calendar"
+        },
+        {
+          "text": "log every split",
+          "note": "so next season you know what worked",
+          "icon": "pencil"
+        }
+      ],
+      "footer": [
+        "four rules",
+        "two weeks",
+        "one meet"
+      ]
+    },
+    {
+      "kind": "table",
+      "headline": "what *changes*, what stays",
+      "columns": [
+        "",
+        "during taper",
+        "source"
+      ],
+      "rows": [
+        [
+          "volume",
+          "down 41–60%",
+          "Bosquet 2007"
+        ],
+        [
+          "intensity",
+          "keep it",
+          "Bosquet 2007"
+        ],
+        [
+          "frequency",
+          "≤20% fewer sessions",
+          "Mujika 2003"
+        ],
+        [
+          "length",
+          "about 2 weeks",
+          "Bosquet 2007"
+        ]
+      ],
+      "highlight": 0,
+      "footer": [
+        "less work",
+        "same speed",
+        "fresh legs"
+      ]
+    },
+    {
+      "kind": "cta",
+      "keyword": "TAPER",
+      "promise": "comment the word and I'll DM you the link to log your taper in LAPRO",
+      "small": "no links in comments · the link comes by DM",
+      "footer": [
+        "comment",
+        "get the link",
+        "race fast"
+      ]
+    }
+  ],
+  "caption": "taper smarter.\n\nless volume, same intensity, about two weeks. sources on every slide.\n\ncomment TAPER and I'll DM you the link.\n\n(lapro)\n\n#swimming #competitiveswimming #swimtraining #taper #swimmer"
+}

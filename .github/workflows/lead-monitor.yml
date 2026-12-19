@@ -1,0 +1,67 @@
+name: lead-monitor
+
+# Every 20 minutes: look at new comments on @lapro.app.
+# Safe by default: runs read-only `scan` until the repo variable LEAD_AUTO is set to "true".
+# Before turning LEAD_AUTO on, run this workflow once by hand with mode=seed so old comments are skipped.
+on:
+  schedule:
+    - cron: "*/20 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "seed | scan | review | auto"
+        required: true
+        default: scan
+
+concurrency:
+  group: lead-monitor
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # The seen/handled list lives in the Actions cache, not in git.
+      - name: Restore comment state
+        uses: actions/cache/restore@v4
+        with:
+          path: content/metrics/comment_state.json
+          key: comment-state-${{ github.run_id }}
+          restore-keys: comment-state-
+
+      - name: Pick mode
+        id: mode
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ vars.LEAD_AUTO }}" = "true" ]; then
+            echo "mode=auto" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=scan" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run comment monitor
+        env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          IG_BUSINESS_ACCOUNT_ID: ${{ secrets.IG_BUSINESS_ACCOUNT_ID }}
+          CONNECTED_ACCOUNT_ID: ${{ secrets.CONNECTED_ACCOUNT_ID }}
+          USER_ID: ${{ secrets.USER_ID }}
+          IG_HANDLE: ${{ secrets.IG_HANDLE }}
+        run: python -I scripts/comment_monitor.py ${{ steps.mode.outputs.mode }}
+
+      - name: Save comment state
+        if: always() && hashFiles('content/metrics/comment_state.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: content/metrics/comment_state.json
+          key: comment-state-${{ github.run_id }}

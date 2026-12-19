@@ -1,0 +1,11 @@
+asset,source_site,page_url,file_url,creator,licence,licence_url,downloaded_on,used_in
+starting-block.mp4,Pexels,https://www.pexels.com/video/a-swimmer-on-a-starting-block-9629865/,https://videos.pexels.com/video-files/9629865/9629865-hd_1080_2048_25fps.mp4,cottonbro,Pexels License,https://www.pexels.com/license/,2026-12-19,reel hook
+freestyle.mp4,Pexels,https://www.pexels.com/video/a-man-freestyle-swimming-8685988/,https://videos.pexels.com/video-files/8685988/8685988-hd_1080_1920_30fps.mp4,Kindel,Pexels License,https://www.pexels.com/license/,2026-12-19,reel proof
+underwater.mp4,Pexels,https://www.pexels.com/video/underwater-swimming-in-clear-pool-38239059/,https://videos.pexels.com/video-files/38239059/16236830_1080_1920_60fps.mp4,Josué,Pexels License,https://www.pexels.com/license/,2026-12-19,reel proof
+dive.mp4,Pexels,https://www.pexels.com/video/a-swimmer-diving-in-the-pool-6012156/,https://videos.pexels.com/video-files/6012156/6012156-hd_1080_1920_25fps.mp4,Tima,Pexels License,https://www.pexels.com/license/,2026-12-19,reel proof
+top-view-lanes.mp4,Pexels,https://www.pexels.com/video/top-view-of-swimmers-having-their-training-9618016/,https://videos.pexels.com/video-files/9618016/9618016-hd_1080_2048_25fps.mp4,cottonbro,Pexels License,https://www.pexels.com/license/,2026-12-19,reel proof
+butterfly.jpg,Pexels,https://www.pexels.com/photo/a-person-doing-a-butterfly-stroke-13579965/,https://images.pexels.com/photos/13579965/pexels-photo-13579965.jpeg?auto=compress&cs=tinysrgb&w=2000,Josué,Pexels License,https://www.pexels.com/license/,2026-12-19,carousel slide 1 (engraved by execution/engrave.py)
+progress-100-back.png,LAPRO (own app),,LAPRO/demo-screenshots/2026-12-07/phone,LAPRO,owned,,,reel app moment (labelled Sample data)
+voiceover vo_*.wav,"Kokoro-82M TTS, voice af_heart, generated locally",https://github.com/thewh1teagle/kokoro-onnx,,hexgrad (model),Apache-2.0,https://huggingface.co/hexgrad/Kokoro-82M,,reel voiceover
+sfx whoosh/tick/click/splash,synthesised in-house by execution/build_reel.py,,,LAPRO,owned,,,reel sound effects
+icons + brush stroke,"drawn in-house (studio/src/icons.tsx, parts.tsx)",,,LAPRO,owned,,,carousel

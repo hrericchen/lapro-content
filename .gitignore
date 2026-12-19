@@ -1,0 +1,18 @@
+# secrets
+.env
+.env.*
+credentials.json
+token.json
+
+# large / regenerated
+.venv/
+.models/
+.tmp/
+content/assets/stock/
+studio/node_modules/
+studio/public/*/
+studio/out/
+**/__pycache__/
+
+# runtime state (lives in the Actions cache)
+content/metrics/comment_state.json
