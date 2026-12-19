@@ -106,4 +106,4 @@ Every piece lives in `content/posts/YYYY-MM-DD/<slug>/` with these files:
 - `caption.txt`
 - `sources.md`: each stat, its quote, and the URL
 - `credits.csv`: `asset, source_site, url, creator, licence, licence_url, downloaded_on, used_in`
-- `status.json`: `{"state": "awaiting_approval" | "approved" | "posted" | "rejected"}`. Nothing is posted until the user approves it.
+- `status.<kind>.json`: `{"state": "ready" | "needs_fix" | "publishing" | "posted"}`. Pieces publish automatically once `execution/publish_post.py`'s gate passes.

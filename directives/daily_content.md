@@ -1,6 +1,6 @@
 # Directive: daily LAPRO Instagram content (2 carousels + 4 reels)
 
-**Goal:** make 6 pieces a day for @lapro.app in the LAPRO style, **one piece per scheduled run**, ready for the user to approve. **Never post.**
+**Goal:** make 6 pieces a day for @lapro.app in the LAPRO style, **one piece per scheduled run**, then **publish it automatically** once it passes every check (the user switched off manual approval on 2026-12-19).
 
 ## Run cadence (desktop scheduled tasks, local time)
 | Time | Task | Makes |
@@ -12,7 +12,7 @@
 - **Each run makes exactly one piece**, then adds a row for it to `content/posts/YYYY-MM-DD/APPROVAL.md` (create the file if it's missing). Check today's folder, `topics.md` and `hooks.md` first, so it never repeats anything made earlier today.
 - Reels made the same day may share a topic only as trial-reel hook variants (same body, new first 2.5 s). Otherwise each run takes a new topic.
 
-Posting is never part of a run. Posting happens only in a separate step after the user says yes in chat, piece by piece, until they say otherwise.
+Each run ends by publishing its piece with `execution/publish_post.py` (see step 9). The script's gate blocks anything incomplete.
 
 ## Inputs
 - `content/style-guide.md`: layout, colours, type, reel grammar, copy voice. Follow it exactly.
@@ -46,8 +46,12 @@ Posting is never part of a run. Posting happens only in a separate step after th
    - `.venv/Scripts/python -I execution/build_reel.py <post>/reel.json` (Kokoro voice `af_heart`, synthesised SFX, **no music**: the user adds their own)
    - `cd studio && node render.mjs ../<post>`. If the first render fails with a CancelledError, run it once more (the fonts sometimes load slowly).
 6. **Check every output yourself**: look at every slide and a frame sheet of every reel. Look for text overflow, text in the bottom 380 px of a reel, more than one accent per frame, and missing source lines. Fix and re-render.
-7. **Write** `credits.csv`, `caption.txt` and `status.<kind>.json` = `{"state":"awaiting_approval"}` for each piece.
-8. **Write** `content/posts/YYYY-MM-DD/APPROVAL.md`: a short "what research said" summary (top 3 findings with links), then a table of the 6 pieces (file paths, caption, sources, the CTA keyword if any) and the line "Reply 'approve <slug>' to post, or tell me what to change." End the run by summarising that file.
+7. **Write** `credits.csv`, `caption.<kind>.txt` and `status.<kind>.json` = `{"state":"ready"}` for each piece.
+8. **Write** `content/posts/YYYY-MM-DD/APPROVAL.md`: a short "what research said" summary (top 3 findings with links), then a table of the 6 pieces (file paths, caption, sources, the CTA keyword if any) and, after step 9, its posted link or why it was held. End the run by summarising that file.
+
+9. **Publish**: `python -I execution/publish_post.py <post folder> reel|carousel`. It runs a gate (sources, credits, caption, slide count, reel size and length, CTA rule, quota, not already posted), uploads through Composio, publishes, and writes the permalink to `status.<kind>.json` and `content/metrics/posted.csv`.
+   - If the gate fails, fix what it lists and run it once more. If it still fails, leave the piece `needs_fix` and say so in APPROVAL.md. Never bypass the gate.
+   - If a publish is left in state `publishing`, don't retry: check @lapro.app for the post first, or it may double-post.
 
 ## CTA keywords
 A carousel CTA keyword must have a matching rule in `content/metrics/auto_responses.json`, and its DM resource must exist. If no resource exists, skip the CTA slide and use a plain "save this for taper week" ending.

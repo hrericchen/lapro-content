@@ -19,6 +19,6 @@ python -I execution/fetch_assets.py content/assets/manifest.json
 cd studio && node render.mjs ../content/posts/<date>/<slug>
 ```
 
-The daily scheduled task (`lapro-daily-instagram`, 7:00) makes 2 carousels and 4 reels and stops at `APPROVAL.md`. **Nothing is posted without the user's yes.**
+Scheduled tasks in the desktop app make one reel at 7, 11, 15 and 18h and one carousel at 12 and 17h. Each one **publishes automatically** through `execution/publish_post.py` once its quality gate passes.
 
 Local-only (gitignored): `.venv/`, `.models/` (Kokoro model, 340 MB), `content/assets/stock/` (re-fetch with `fetch_assets.py`).
