@@ -10,7 +10,7 @@
 ## Switching it on (in order)
 1. The user creates a private GitHub repo for this folder and adds the secrets `COMPOSIO_API_KEY`, `IG_BUSINESS_ACCOUNT_ID`, `CONNECTED_ACCOUNT_ID`, `USER_ID` and `IG_HANDLE`. Never echo them, commit them, or put them in any frontend.
 2. Fill every `{{PLACEHOLDER}}` in the DM texts with the real resource link. The script refuses to send a DM that still has one.
-3. Run the workflow by hand with `mode=seed` (Actions tab → lead-monitor → Run workflow), so existing comments are marked handled.
+3. Seeding is automatic: the first CI run with no state seeds instead of scanning. You can also run it by hand with `mode=seed`.
 4. Watch a few `scan` runs in the Actions log.
 5. Only when the user says so: set the repo variable `LEAD_AUTO=true`.
 

@@ -21,7 +21,7 @@ Without COMPOSIO_API_KEY the script falls back to the local, logged-in `composio
 
 State: content/metrics/comment_state.json (which comments were seen / handled).
 Safety:
-  - `auto` refuses to run without a seeded state file, so old comments are never answered.
+  - with no seeded state, `auto` (and `scan` in CI) seeds first and answers nothing, so old comments are never answered.
   - comments older than the seed time, from our own account, or replies in a thread are skipped.
   - before replying we check the thread for an existing reply from our account (no double replies).
   - LAPRO users can be 13-17: DMs carry only the promised resource.
@@ -284,6 +284,10 @@ def need_state() -> dict:
 
 
 def cmd_scan(c, ig_id, handle, rules):
+    if os.environ.get("GITHUB_ACTIONS") == "true" and not (load_state() or {}).get("seeded_at"):
+        print("no seeded state in CI: seeding now so old comments are never answered")
+        cmd_seed(c, ig_id, handle)
+        return
     st = load_state() or {"seen": {}, "seeded_at": "1970-01-01T00:00:00+00:00"}
     if "seeded_at" not in st:
         st["seeded_at"] = "1970-01-01T00:00:00+00:00"
@@ -310,6 +314,12 @@ def cmd_review(c, ig_id, handle, rules):
 
 
 def cmd_auto(c, ig_id, handle, rules, dry):
+    if not (load_state() or {}).get("seeded_at"):
+        # First run (or the Actions cache was lost): seed instead of answering old comments.
+        print("no seeded state yet: seeding now; replies start from the next run")
+        if not dry:
+            cmd_seed(c, ig_id, handle)
+        return
     st = need_state()
     fresh = new_comments(st, all_comments(c, ig_id), handle)
     print(f"{len(fresh)} new comment(s){' [dry run]' if dry else ''}")

@@ -2,7 +2,7 @@ name: lead-monitor
 
 # Every 20 minutes: look at new comments on @lapro.app.
 # Safe by default: runs read-only `scan` until the repo variable LEAD_AUTO is set to "true".
-# Before turning LEAD_AUTO on, run this workflow once by hand with mode=seed so old comments are skipped.
+# The first run (or any run after the state cache is lost) seeds itself, so old comments are skipped.
 on:
   schedule:
     - cron: "*/20 * * * *"
