@@ -1,4 +1,9 @@
 {
-  "state": "awaiting_approval",
-  "note": "sample; do not post without the user's explicit yes"
+  "state": "posted",
+  "note": "sample; do not post without the user's explicit yes",
+  "creation_id": "17973831140979611",
+  "updated_at": "2026-12-19T18:15:46",
+  "media_id": "17955642474057248",
+  "permalink": "https://www.instagram.com/reel/DhJfEeHiwfi/",
+  "posted_at": "2026-12-19T23:15:39+0000"
 }

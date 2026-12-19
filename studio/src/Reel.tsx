@@ -15,7 +15,8 @@ type Seg = {
   words?: Cap[]; items?: string[]; steps?: number[]; captions?: Cap[];
   source?: string; screenshot?: string; note?: string; line?: string; url?: string;
 };
-export type ReelProps = { fps: number; durationInFrames: number; segments: Seg[] };
+type Music = { src: string; trimBefore: number; volume: number };
+export type ReelProps = { fps: number; durationInFrames: number; segments: Seg[]; music?: Music };
 
 const SAFE_BOTTOM = 380; // keep clear of Instagram's UI
 const bw: React.CSSProperties = { filter: "grayscale(1) contrast(1.12) brightness(0.82)" };
@@ -45,12 +46,6 @@ const Captions: React.FC<{ caps: Cap[]; color?: string; top?: number; size?: num
   );
 };
 
-const Source: React.FC<{ text: string; dark?: boolean }> = ({ text, dark }) => (
-  <div style={{ position: "absolute", bottom: SAFE_BOTTOM + 40, left: 0, right: 0, textAlign: "center", fontFamily: F.body, fontSize: 28, color: dark ? "rgba(255,255,255,0.75)" : C.muted }}>
-    source: {text}
-  </div>
-);
-
 const Hook: React.FC<{ s: Seg }> = ({ s }) => {
   const f = useCurrentFrame();
   const y = interpolate(f, [0, 8], [24, 0], { extrapolateRight: "clamp" });
@@ -74,7 +69,6 @@ const Kinetic: React.FC<{ s: Seg }> = ({ s }) => {
       <div style={{ position: "absolute", top: 760, width: "100%", textAlign: "center", opacity: o, fontFamily: F.display, fontWeight: 600, fontSize: size, letterSpacing: "-0.045em", color: s.ground === "night" ? "#fff" : C.ink }}>
         {w.text.split(/(\d[\d–%]*%?)/).map((p, i) => (/\d/.test(p) ? <span key={i} style={{ color: C.orange }}>{p}</span> : p))}
       </div>
-      {s.source && <Source text={s.source} />}
     </Paper>
   );
 };
@@ -113,7 +107,6 @@ const Proof: React.FC<{ s: Seg }> = ({ s }) => (
       </Sequence>
     ))}
     {s.captions && <Captions caps={s.captions} size={64} top={1180} />}
-    {s.source && <Source text={s.source} dark />}
   </>
 );
 
@@ -143,8 +136,15 @@ const End: React.FC<{ s: Seg }> = ({ s }) => {
   );
 };
 
-export const Reel: React.FC<ReelProps> = ({ segments }) => (
+const MusicBed: React.FC<{ m: Music; total: number }> = ({ m, total }) => (
+  // Licensed bed under the voice: 0.5 s fade in, 1 s fade out, looped if the track is shorter than the reel.
+  <Audio src={staticFile(m.src)} trimBefore={m.trimBefore} loop
+    volume={(f) => m.volume * interpolate(f, [0, 15, total - 30, total], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />
+);
+
+export const Reel: React.FC<ReelProps> = ({ segments, music, durationInFrames }) => (
   <AbsoluteFill style={{ background: "#000" }}>
+    {music && <MusicBed m={music} total={durationInFrames} />}
     {segments.map((s, i) => (
       <Sequence key={i} from={s.from} durationInFrames={s.duration} name={`${i}-${s.kind}`}>
         {s.kind === "hook" && <Hook s={s} />}

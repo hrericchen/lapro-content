@@ -24,6 +24,7 @@ from __future__ import annotations
 import csv
 import datetime as dt
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -128,6 +129,8 @@ def gate(post: Path, kind: str) -> tuple[list[str], dict]:
                 if not any(r["match_text"].lower() == kw for r in rules):
                     errs.append(f"CTA keyword {kw!r} has no rule in auto_responses.json")
     else:
+        if re.search(r"\bsources?\b|\bet al\b", cap, re.I):
+            errs.append("reel caption mentions sources; the user wants them only in sources.md")
         mp4 = post / "reel.mp4"
         info["video"] = mp4
         if not mp4.exists():
@@ -155,6 +158,24 @@ def quota_ok(ig_id: str, cwd: Path) -> tuple[bool, str]:
         return True, "quota unknown (continuing)"
     u, t = int(used.group(1)), int(total.group(1)) if total else 25
     return u < t, f"{u}/{t} posts used in the last 24 h"
+
+
+def save_log_to_github() -> None:
+    """Commit and push ONLY content/metrics/posted.csv (the user asked for it to live in GitHub).
+
+    `git commit -- <path>` commits just that file even if other changes are staged. A failure here never
+    undoes the post; it is printed and the next post's commit picks the row up.
+    """
+    rel = str(POSTED_LOG.relative_to(ROOT)).replace("\\", "/")
+    env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
+    run = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, env=env)
+    run("add", "--", rel)
+    c = run("commit", "-m", "Log Instagram post in posted.csv\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>", "--", rel)
+    if c.returncode != 0 and "nothing" not in (c.stdout + c.stderr):
+        print("posted.csv commit failed:", (c.stderr or c.stdout).strip()[-300:])
+        return
+    p = run("push", "origin", "HEAD")
+    print("posted.csv pushed to GitHub" if p.returncode == 0 else f"posted.csv push failed: {p.stderr.strip()[-300:]}")
 
 
 def main() -> None:
@@ -232,6 +253,7 @@ def main() -> None:
         print("WARNING: posted caption differs from ours (hashtags encoded or cut off); fix caption handling in publish_post.py")
         set_status(post, kind, caption_warning=True)
     print("POSTED:", link)
+    save_log_to_github()
 
 
 if __name__ == "__main__":

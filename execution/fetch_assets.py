@@ -21,7 +21,7 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import urlparse
 
-ALLOWED_HOSTS = {"videos.pexels.com", "images.pexels.com", "cdn.pixabay.com", "images.unsplash.com"}
+ALLOWED_HOSTS = {"videos.pexels.com", "images.pexels.com", "cdn.pixabay.com", "images.unsplash.com", "assets.mixkit.co"}
 ROOT = Path(__file__).resolve().parent.parent
 STOCK = ROOT / "content" / "assets" / "stock"
 CREDITS = ROOT / "content" / "assets" / "credits.csv"

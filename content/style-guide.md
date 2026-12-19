@@ -81,12 +81,23 @@ This is taken from the four reference screen recordings.
 | **Hook** | 0–2.5 s | Full-bleed swim footage, graded black and white with lifted blacks. One bold white caption line sits centred in the upper third, e.g. *"You can't swim faster by swimming more"*. A hard cut lands on the first word of the voiceover. |
 | **Kinetic word** | 2.5–5 s | A single lowercase Archivo word, 220 px, centred on a Pool Paper or Night ground with a soft radial vignette. Words swap on each cut (`taper` → `splits` → `data`). |
 | **Rolling list** | 5–9 s | A vertical list of 4–6 items in grey (`#B9BCC2`). The active item turns Ink, grows 8% and gets a Flag Orange dot on its left. The list scrolls up one row on each voiceover beat. |
-| **Proof** | 9–18 s | Black-and-white footage cuts with small Geist captions, 30 px, white, centred in the lower third, **one phrase at a time** (3–5 words), timed to the voiceover. Show each stat's source on screen for at least 1.5 s. |
+| **Proof** | 9–18 s | Black-and-white footage cuts with small Geist captions, 30 px, white, centred in the lower third, **one phrase at a time** (3–5 words), timed to the voiceover. **No sources on screen** (the user's rule); every stat still needs its source in `sources.md`. |
 | **App moment** | about 3 s | One clean LAPRO UI moment, such as a toggle flipping or a PB chart drawing in Lane Blue. Use real app screens from `LAPRO/demo-screenshots`, marked "sample data" if they show sample data. |
 | **End card** | 2–3 s | Night ground. One small white line ("for swimmers who race.") and then `lapro.fit`. No CTA buttons. |
 
 - **Cuts:** every 0.8–1.6 s. Use no transitions other than hard cuts and a 6-frame opacity fade on the kinetic words.
-- **Sound:** voiceover plus sound effects (whoosh on kinetic words, soft tick on list steps, water splash on the hook, click on the app moment). **No music track.** The user adds their own in Instagram, so leave headroom: voiceover peaks around −6 dB and sound effects sit around −18 dB.
+- **Sound:** voiceover plus sound effects (whoosh on kinetic words, soft tick on list steps, water splash on the hook, click on the app moment) plus **a licensed music bed in every reel**. Pick it with `execution/find_music.py` (Mixkit Stock Music Free License, social posts allowed, no credit needed) in the mood/genre that `research.md` says is trending: energetic, driving, hip-hop, house or funk-rock, usually. Set `"music": {"asset": "music-mixkit-<id>.mp3", "start": <sec of the drop>, "volume": 0.14–0.2}` in reel.json, so the voice stays clearly on top (voice peaks around −6 dB, music around −22 dB mean). Don't use the same track two reels in a row.
+- Instagram's in-app trending audio can't be attached by the publishing API, so music is baked into the mp4. Never bake in a commercial song (it gets muted or removed).
+- **Captions:** no sources, no "et al." in reel captions. Hook line, one line of value, `(lapro)`, 3–5 hashtags.
+
+### Inspiration reels (`inspiration/`, from the user; borrow structure and motion only, never their words, logos or footage)
+1. **Rolling list with a dot** (agency reel): a stacked list on a white ground, inactive items light grey, the active item black with an orange dot that steps down the list while a gradient-framed UI card swaps beside it. Use it for "4 things" beats, with a LAPRO screen in the card.
+2. **Toggle moment**: a big iOS-style switch flips from off to on ("autopilot") and the frame floods with a collage. Use it for "turn on race mode" or "taper: on".
+3. **One word per beat** (kinetic reel): one huge bold word centred, backgrounds alternating Ink/Night and Pool Paper on every cut, blur-in transitions, a word typed out in 2 steps ("laun." → "launch."), and a turn line ("we don't just…"). Cut on every syllable of the voiceover.
+4. **Dark cinematic build** (builders reel): black-and-white footage, tiny centred subtitles one phrase at a time, a rolling-digit counter ticking up, a cursor clicking a glowing button, and an end card of one short line plus the logo. Use B&W swim footage and LAPRO screens (dark mode), never real named people.
+5. **Day-to-night desk scene**: a static product shot that darkens from day to night under a changing label ("all day" → "all night"). Use it for "morning set" → "night before the meet".
+6. **Brand-mark montage** (identity reel): fast cuts of monochrome photos (a wall, a card in a hand, a cap, a helmet) where the one coloured element is the brand mark. Use B&W pool shots with only the Flag Orange `(lapro)` mark in colour.
+Rotate these so two reels in a row never share a structure.
 - **Captions:** burned in, one phrase at a time, never more than 2 lines, and kept clear of the bottom 380 px where Instagram's UI sits.
 - **Voice:** local Kokoro TTS (`af_heart` or `am_michael`, whichever the user picks), or the user's own recording. Never clone anyone's voice.
 - **Length:** 15–25 s. Trial reels test **5 different hooks on the same body**: the first 2.5 s changes and the rest stays the same.
@@ -94,7 +105,7 @@ This is taken from the four reference screen recordings.
 ## 6. Copy voice
 
 - Write lowercase headlines in plain words, as you'd say them to a swimmer on deck. Use swimming terms correctly (taper, negative split, SCY/LCM, PB, DPS).
-- **Every number has a source** printed under it: the organisation or author plus the publication, e.g. `Mujika & Padilla, Med Sci Sports Exerc 2003`. Log the full URL in `credits.csv`. If a number has no source, the slide doesn't ship.
+- **Carousels: every number has a source** printed under it (reels: sources live only in `sources.md`): the organisation or author plus the publication, e.g. `Mujika & Padilla, Med Sci Sports Exerc 2003`. Log the full URL in `credits.csv`. If a number has no source, the slide doesn't ship.
 - **No invented testimonials, no fake user counts, no "#1 app"** claims.
 - The audience includes swimmers aged 13–17. Use no body-image or weight-loss angles, no diet advice and no medical claims. Keep the focus on training, racing and data.
 - **Caption format:** a short first line (`taper smarter.`), a blank line, `(lapro)`, a blank line, then 4–6 hashtags (`#swimming #competitiveswimming #swimtraining #taper #swimmer`).

@@ -11,7 +11,8 @@ Output:
 
 The voice is Kokoro (Apache-2.0 model, runs on this machine; nothing leaves it).
 Never point this at a cloned voice of a real person.
-No music is added: the user adds their own in Instagram.
+Music: optional licensed bed from the manifest (spec "music": {"asset", "start", "volume"}), mixed under the voice.
+Sources are NOT shown on screen or in the caption; they live in sources.md only.
 """
 import json
 import shutil
@@ -134,7 +135,7 @@ def main(path):
     timeline, cursor = [], 0
     for i, (s, vo_len) in enumerate(zip(segs, lengths)):
         dur = max(MIN_LEN.get(s["kind"], 2.5), vo_len + PAD)
-        seg = {k: v for k, v in s.items() if k not in ("vo", "sfx")}
+        seg = {k: v for k, v in s.items() if k not in ("vo", "sfx", "source")}  # no on-screen sources
         seg.update({"from": cursor, "duration": f(dur), "vo": f"{slug}/vo_{i}.wav", "sfx": []})
         if s["kind"] == "kinetic":
             seg["words"] = [{"text": w, "from": f(t), "duration": f(d)} for w, t, d in split_by_chars(s["words"], vo_len)]
@@ -167,6 +168,12 @@ def main(path):
         cursor += f(dur)
 
     props = {"fps": fps, "durationInFrames": cursor, "segments": timeline}
+    m = spec.get("music")
+    if isinstance(m, dict) and m.get("asset"):
+        copy_media(m["asset"], out)
+        props["music"] = {"src": f"{slug}/{m['asset']}", "trimBefore": f(m.get("start", 0)),
+                          "volume": float(m.get("volume", 0.16))}
+        print(f"music: {m['asset']} from {m.get('start', 0)}s at volume {props['music']['volume']}")
     dest = PROPS / f"{slug}.reel.json"
     dest.write_text(json.dumps(props, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"voiceover lengths: {[round(x, 2) for x in lengths]}")

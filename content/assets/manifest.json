@@ -1,10 +1,83 @@
 [
-  {"asset": "starting-block.mp4", "source_site": "Pexels", "page_url": "https://www.pexels.com/video/a-swimmer-on-a-starting-block-9629865/", "file_url": "https://videos.pexels.com/video-files/9629865/9629865-hd_1080_2048_25fps.mp4", "creator": "cottonbro", "licence": "Pexels License", "licence_url": "https://www.pexels.com/license/"},
-  {"asset": "slowmo-training.mp4", "source_site": "Pexels", "page_url": "https://www.pexels.com/video/slow-motion-video-of-swimmers-training-in-a-pool-8685951/", "file_url": "https://videos.pexels.com/video-files/8685951/8685951-hd_1080_1920_30fps.mp4", "creator": "Kindel", "licence": "Pexels License", "licence_url": "https://www.pexels.com/license/"},
-  {"asset": "freestyle.mp4", "source_site": "Pexels", "page_url": "https://www.pexels.com/video/a-man-freestyle-swimming-8685988/", "file_url": "https://videos.pexels.com/video-files/8685988/8685988-hd_1080_1920_30fps.mp4", "creator": "Kindel", "licence": "Pexels License", "licence_url": "https://www.pexels.com/license/"},
-  {"asset": "underwater.mp4", "source_site": "Pexels", "page_url": "https://www.pexels.com/video/underwater-swimming-in-clear-pool-38239059/", "file_url": "https://videos.pexels.com/video-files/38239059/16236830_1080_1920_60fps.mp4", "creator": "Josué", "licence": "Pexels License", "licence_url": "https://www.pexels.com/license/"},
-  {"asset": "dive.mp4", "source_site": "Pexels", "page_url": "https://www.pexels.com/video/a-swimmer-diving-in-the-pool-6012156/", "file_url": "https://videos.pexels.com/video-files/6012156/6012156-hd_1080_1920_25fps.mp4", "creator": "Tima", "licence": "Pexels License", "licence_url": "https://www.pexels.com/license/"},
-  {"asset": "top-view-lanes.mp4", "source_site": "Pexels", "page_url": "https://www.pexels.com/video/top-view-of-swimmers-having-their-training-9618016/", "file_url": "https://videos.pexels.com/video-files/9618016/9618016-hd_1080_2048_25fps.mp4", "creator": "cottonbro", "licence": "Pexels License", "licence_url": "https://www.pexels.com/license/"},
-  {"asset": "butterfly.jpg", "source_site": "Pexels", "page_url": "https://www.pexels.com/photo/a-person-doing-a-butterfly-stroke-13579965/", "file_url": "https://images.pexels.com/photos/13579965/pexels-photo-13579965.jpeg?auto=compress&cs=tinysrgb&w=2000", "creator": "Josué", "licence": "Pexels License", "licence_url": "https://www.pexels.com/license/"},
-  {"asset": "goggles-swimmer.jpg", "source_site": "Pexels", "page_url": "https://www.pexels.com/photo/man-wearing-goggles-swimming-on-pool-2062705/", "file_url": "https://images.pexels.com/photos/2062705/pexels-photo-2062705.jpeg?auto=compress&cs=tinysrgb&w=2000", "creator": "Emily Rose", "licence": "Pexels License", "licence_url": "https://www.pexels.com/license/"}
+  {
+    "asset": "starting-block.mp4",
+    "source_site": "Pexels",
+    "page_url": "https://www.pexels.com/video/a-swimmer-on-a-starting-block-9629865/",
+    "file_url": "https://videos.pexels.com/video-files/9629865/9629865-hd_1080_2048_25fps.mp4",
+    "creator": "cottonbro",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/"
+  },
+  {
+    "asset": "slowmo-training.mp4",
+    "source_site": "Pexels",
+    "page_url": "https://www.pexels.com/video/slow-motion-video-of-swimmers-training-in-a-pool-8685951/",
+    "file_url": "https://videos.pexels.com/video-files/8685951/8685951-hd_1080_1920_30fps.mp4",
+    "creator": "Kindel",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/"
+  },
+  {
+    "asset": "freestyle.mp4",
+    "source_site": "Pexels",
+    "page_url": "https://www.pexels.com/video/a-man-freestyle-swimming-8685988/",
+    "file_url": "https://videos.pexels.com/video-files/8685988/8685988-hd_1080_1920_30fps.mp4",
+    "creator": "Kindel",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/"
+  },
+  {
+    "asset": "underwater.mp4",
+    "source_site": "Pexels",
+    "page_url": "https://www.pexels.com/video/underwater-swimming-in-clear-pool-38239059/",
+    "file_url": "https://videos.pexels.com/video-files/38239059/16236830_1080_1920_60fps.mp4",
+    "creator": "Josué",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/"
+  },
+  {
+    "asset": "dive.mp4",
+    "source_site": "Pexels",
+    "page_url": "https://www.pexels.com/video/a-swimmer-diving-in-the-pool-6012156/",
+    "file_url": "https://videos.pexels.com/video-files/6012156/6012156-hd_1080_1920_25fps.mp4",
+    "creator": "Tima",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/"
+  },
+  {
+    "asset": "top-view-lanes.mp4",
+    "source_site": "Pexels",
+    "page_url": "https://www.pexels.com/video/top-view-of-swimmers-having-their-training-9618016/",
+    "file_url": "https://videos.pexels.com/video-files/9618016/9618016-hd_1080_2048_25fps.mp4",
+    "creator": "cottonbro",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/"
+  },
+  {
+    "asset": "butterfly.jpg",
+    "source_site": "Pexels",
+    "page_url": "https://www.pexels.com/photo/a-person-doing-a-butterfly-stroke-13579965/",
+    "file_url": "https://images.pexels.com/photos/13579965/pexels-photo-13579965.jpeg?auto=compress&cs=tinysrgb&w=2000",
+    "creator": "Josué",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/"
+  },
+  {
+    "asset": "goggles-swimmer.jpg",
+    "source_site": "Pexels",
+    "page_url": "https://www.pexels.com/photo/man-wearing-goggles-swimming-on-pool-2062705/",
+    "file_url": "https://images.pexels.com/photos/2062705/pexels-photo-2062705.jpeg?auto=compress&cs=tinysrgb&w=2000",
+    "creator": "Emily Rose",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/"
+  },
+  {
+    "asset": "music-mixkit-1077.mp3",
+    "source_site": "Mixkit",
+    "page_url": "https://mixkit.co/free-stock-music/mood/energetic/",
+    "file_url": "https://assets.mixkit.co/music/1077/1077.mp3",
+    "creator": "Sounds Good by Michael Ramir C.",
+    "licence": "Mixkit Stock Music Free License",
+    "licence_url": "https://mixkit.co/license/#musicFree"
+  }
 ]

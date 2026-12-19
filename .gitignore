@@ -17,3 +17,6 @@ studio/out/
 # runtime state (lives in the Actions cache)
 content/metrics/comment_state.json
 content/posts/*/*/slides_jpg/
+
+# reference reels from other accounts: keep local, don't redistribute
+inspiration/*.mp4

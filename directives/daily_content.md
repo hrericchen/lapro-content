@@ -25,7 +25,8 @@ Each run ends by publishing its piece with `execution/publish_post.py` (see step
    - `trend-spotter`: formats, angles and sounds breaking in swimming / endurance-sport / sports-app content this week. Note which fit LAPRO and which to skip.
    - `content-research` and `viral-carousel`: find outlier reels and carousels in the niche (swim coaches, swim clubs, swim-training apps, endurance-training creators). Record each one's hook, format, length and why it worked. Use public pages via WebSearch. Use `reel-analyzer` on a public reel link when you can open it.
    - `virality` and `going-viral`: decide the goal (saves, shares or follows) and the emotion for each piece.
-   - `viral-hook-writer` + `ab-hook-tester`: write hooks, plus the alternate hooks for trial-reel testing.
+   - **`viral-hooks`** (the user's chosen hook skill; `~/.claude/skills/viral-hooks`, 100 formulas) for every reel hook: get its 3 variants, pick one, and use the others as trial-reel alternates. Fill each formula with LAPRO's own sourced facts. Never use its health, diet or invented-stat example templates (e.g. ferritin, protein, "a stranger sent me $10,000"). `viral-hook-writer` + `ab-hook-tester` are backups.
+   - Watch `inspiration/` (the user's reference reels) and match one of the structures listed in the style guide's "Inspiration reels".
    - `analytics-readout` on our own results: read-only Composio calls `INSTAGRAM_GET_IG_USER_MEDIA` (fields incl. `like_count,comments_count,saved_count,shares_count,total_views_count`) and `INSTAGRAM_GET_USER_INSIGHTS`. Note what's working on @lapro.app and lean into it.
    - Cite every outlier you learned from (URL plus what you took from it). Take **structure and pacing only**. Never copy another creator's words, visuals, footage or audio.
    - **Not allowed:** Agent Reach (the user chose to skip it), cookie or login scraping, paid Composio "instant" tools or Apify runs without the user's approval, and any Instagram write tool.
@@ -43,13 +44,13 @@ Each run ends by publishing its piece with `execution/publish_post.py` (see step
    - carousels: `carousel.json` (see `content/posts/2026-12-19/taper-week/carousel.json`). Cover illustrations come from `execution/engrave.py` on a licensed photo.
    - reels: `reel.json` (see the same folder). 15–25 s. `vo` is the spoken text (numbers written as words); captions show the digits.
 5. **Build and render**:
-   - `.venv/Scripts/python -I execution/build_reel.py <post>/reel.json` (Kokoro voice `af_heart`, synthesised SFX, **no music**: the user adds their own)
+   - `.venv/Scripts/python -I execution/build_reel.py <post>/reel.json` (Kokoro voice `af_heart`, synthesised SFX, plus a licensed music bed: `python -I execution/find_music.py list <mood/genre>` → `find_music.py add <id>` → `fetch_assets.py`, then set `music` in reel.json)
    - `cd studio && node render.mjs ../<post>`. If the first render fails with a CancelledError, run it once more (the fonts sometimes load slowly).
-6. **Check every output yourself**: look at every slide and a frame sheet of every reel. Look for text overflow, text in the bottom 380 px of a reel, more than one accent per frame, and missing source lines. Fix and re-render.
+6. **Check every output yourself**: look at every slide and a frame sheet of every reel. Look for text overflow, text in the bottom 380 px of a reel, more than one accent per frame, missing source lines on carousels, and **any source text on a reel** (reels show no sources). Fix and re-render.
 7. **Write** `credits.csv`, `caption.<kind>.txt` and `status.<kind>.json` = `{"state":"ready"}` for each piece.
 8. **Write** `content/posts/YYYY-MM-DD/APPROVAL.md`: a short "what research said" summary (top 3 findings with links), then a table of the 6 pieces (file paths, caption, sources, the CTA keyword if any) and, after step 9, its posted link or why it was held. End the run by summarising that file.
 
-9. **Publish**: `python -I execution/publish_post.py <post folder> reel|carousel`. It runs a gate (sources, credits, caption, slide count, reel size and length, CTA rule, quota, not already posted), uploads through Composio, publishes, and writes the permalink to `status.<kind>.json` and `content/metrics/posted.csv`.
+9. **Publish**: `python -I execution/publish_post.py <post folder> reel|carousel`. It runs a gate (sources, credits, caption, slide count, reel size and length, CTA rule, quota, not already posted), uploads through Composio, publishes, and writes the permalink to `status.<kind>.json` and `content/metrics/posted.csv`, then commits and pushes **only** `posted.csv` to GitHub (the user wants it stored there). A reel caption that mentions sources fails the gate.
    - If the gate fails, fix what it lists and run it once more. If it still fails, leave the piece `needs_fix` and say so in APPROVAL.md. Never bypass the gate.
    - If a publish is left in state `publishing`, don't retry: check @lapro.app for the post first, or it may double-post.
 
