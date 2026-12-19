@@ -1,6 +1,18 @@
 # Directive: daily LAPRO Instagram content (2 carousels + 4 reels)
 
-**Goal:** each morning, make 6 pieces for @lapro.app in the LAPRO style, ready for the user to approve. **Never post.** Posting happens only in a separate step after the user says yes in chat, piece by piece, until they say otherwise.
+**Goal:** make 6 pieces a day for @lapro.app in the LAPRO style, **one piece per scheduled run**, ready for the user to approve. **Never post.**
+
+## Run cadence (desktop scheduled tasks, local time)
+| Time | Task | Makes |
+|---|---|---|
+| 07:00, 11:00, 15:00, 18:00 | `lapro-daily-instagram` (reels) | 1 reel per run |
+| 12:00, 17:00 | `lapro-carousel-drafts` | 1 carousel per run |
+
+- **Research once a day.** The first run of the day writes `content/posts/YYYY-MM-DD/research.md` (step 0). Later runs read it and add to it only if they need more, e.g. the first carousel run adds carousel-specific outliers.
+- **Each run makes exactly one piece**, then adds a row for it to `content/posts/YYYY-MM-DD/APPROVAL.md` (create the file if it's missing). Check today's folder, `topics.md` and `hooks.md` first, so it never repeats anything made earlier today.
+- Reels made the same day may share a topic only as trial-reel hook variants (same body, new first 2.5 s). Otherwise each run takes a new topic.
+
+Posting is never part of a run. Posting happens only in a separate step after the user says yes in chat, piece by piece, until they say otherwise.
 
 ## Inputs
 - `content/style-guide.md`: layout, colours, type, reel grammar, copy voice. Follow it exactly.
@@ -17,7 +29,7 @@
    - `analytics-readout` on our own results: read-only Composio calls `INSTAGRAM_GET_IG_USER_MEDIA` (fields incl. `like_count,comments_count,saved_count,shares_count,total_views_count`) and `INSTAGRAM_GET_USER_INSIGHTS`. Note what's working on @lapro.app and lean into it.
    - Cite every outlier you learned from (URL plus what you took from it). Take **structure and pacing only**. Never copy another creator's words, visuals, footage or audio.
    - **Not allowed:** Agent Reach (the user chose to skip it), cookie or login scraping, paid Composio "instant" tools or Apify runs without the user's approval, and any Instagram write tool.
-1. **Pick 6 topics** across the series (RACE LAB, TAPER SCIENCE, SPLIT SCHOOL, POOL NOTES): 2 for carousels and 4 for reels, grounded in research.md. Reels 1–4 can share one body and test different hooks (the trial-reels method), or cover different topics.
+1. **Pick this run's topic** from the series (RACE LAB, TAPER SCIENCE, SPLIT SCHOOL, POOL NOTES), grounded in research.md. Rotate the series across the day.
    **Every piece must be unique.** Check `content/topics.md` and `content/hooks.md` first:
    - no topic repeated within 30 days, and no hook line ever reused (log every hook in `content/hooks.md`);
    - vary the format: don't use the same carousel slide-type order two days running, rotate the reel structure (beat order, kinetic vs list vs proof emphasis, ground colour), and change the cover kicker ("the art of" is not the default);

@@ -5,7 +5,7 @@
 ## Tools
 - `scripts/comment_monitor.py`: modes `seed`, `scan`, `review`, `auto [--dry-run]`, `send <comment_id> --reply --dm [--rule NAME]`
 - `content/metrics/auto_responses.json`: the rules (first match wins)
-- `.github/workflows/lead-monitor.yml`: every 20 min. Runs `scan` (read-only) unless the repo variable `LEAD_AUTO` is `true`.
+- `.github/workflows/lead-monitor.yml`: every 30 min (free-tier friendly). Runs `scan` (read-only) unless the repo variable `LEAD_AUTO` is `true`.
 
 ## Switching it on (in order)
 1. The user creates a private GitHub repo for this folder and adds the secrets `COMPOSIO_API_KEY`, `IG_BUSINESS_ACCOUNT_ID`, `CONNECTED_ACCOUNT_ID`, `USER_ID` and `IG_HANDLE`. Never echo them, commit them, or put them in any frontend.
