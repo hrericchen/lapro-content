@@ -1,0 +1,154 @@
+{
+  "type": "carousel",
+  "slug": "fifteen-meter-rule",
+  "header": "DEC 2026 · LAPRO · SPLIT SCHOOL",
+  "slides": [
+    {
+      "kind": "cover",
+      "kicker": "know the",
+      "headline": [
+        "15 meter",
+        "*rule*"
+      ],
+      "illustration": "goggles-engraved.png",
+      "subline": "with LAPRO · for swimmers who race",
+      "footer": [
+        "off the wall",
+        "head up",
+        "by 15 m"
+      ]
+    },
+    {
+      "kind": "table",
+      "headline": "who has to *surface*",
+      "columns": [
+        "stroke",
+        "under water",
+        "head up"
+      ],
+      "rows": [
+        [
+          "freestyle",
+          "≤ 15 m",
+          "by 15 m"
+        ],
+        [
+          "backstroke",
+          "≤ 15 m",
+          "by 15 m"
+        ],
+        [
+          "butterfly",
+          "≤ 15 m",
+          "by 15 m"
+        ],
+        [
+          "breast",
+          "1 pull",
+          "2nd stroke"
+        ]
+      ],
+      "highlight": 2,
+      "footer": [
+        "World Aquatics",
+        "Swimming Rules",
+        "start + every turn"
+      ]
+    },
+    {
+      "kind": "list",
+      "headline": "fly and breast *under water*",
+      "items": [
+        {
+          "text": "fly: kicks and one pull",
+          "note": "one or more leg kicks, one arm pull, then up",
+          "icon": "lanes"
+        },
+        {
+          "text": "breast: one pull to the legs",
+          "note": "you may be submerged for that one stroke",
+          "icon": "stopwatch"
+        },
+        {
+          "text": "breast: one fly kick",
+          "note": "allowed before the first breaststroke kick · World Aquatics",
+          "icon": "flag"
+        },
+        {
+          "text": "breast: head up on stroke two",
+          "note": "before the hands turn in · World Aquatics",
+          "icon": "pencil"
+        }
+      ],
+      "footer": [
+        "World Aquatics",
+        "Swimming Rules",
+        "then swim"
+      ]
+    },
+    {
+      "kind": "stats",
+      "headline": "the *numbers* in the rule",
+      "stats": [
+        {
+          "value": "15 m",
+          "accent": true,
+          "icon": "flag",
+          "meaning": "the most you may stay fully under after a start or turn, in free, back and fly",
+          "source": "World Aquatics Swimming Rules, freestyle / backstroke / butterfly"
+        },
+        {
+          "value": "5 m",
+          "accent": false,
+          "icon": "lanes",
+          "meaning": "once your head passes the 5 m mark going into the finish, you may go under",
+          "source": "World Aquatics Swimming Rules, freestyle / butterfly"
+        },
+        {
+          "value": "1 pull",
+          "accent": false,
+          "icon": "stopwatch",
+          "meaning": "in fly you get one arm pull under water, and it has to bring you up",
+          "source": "World Aquatics Swimming Rules, butterfly"
+        }
+      ],
+      "footer": [
+        "know the mark",
+        "know the rule",
+        "swim legal"
+      ]
+    },
+    {
+      "kind": "list",
+      "headline": "save this *checklist*",
+      "items": [
+        {
+          "text": "find the 15 m floats",
+          "note": "they're a different colour on the lane rope · World Aquatics",
+          "icon": "lanes"
+        },
+        {
+          "text": "head up before the mark",
+          "note": "free, back and fly · World Aquatics",
+          "icon": "flag"
+        },
+        {
+          "text": "breaststroke: head up early",
+          "note": "before the hands turn in on stroke two · World Aquatics",
+          "icon": "stopwatch"
+        },
+        {
+          "text": "log your first 15 m",
+          "note": "time it in practice, see what works",
+          "icon": "pencil"
+        }
+      ],
+      "footer": [
+        "save this",
+        "check the mark",
+        "race fast"
+      ]
+    }
+  ],
+  "caption": "know where to come up.\n\nfree, back and fly: head up by the 15 m mark. rules from World Aquatics, sources on the slides.\n\nsave this for your next meet.\n\n(lapro)\n\n#swimming #competitiveswimming #swimtraining #swimmer #swimtips"
+}

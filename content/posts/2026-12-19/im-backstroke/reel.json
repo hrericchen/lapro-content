@@ -1,0 +1,30 @@
+{
+  "type": "reel",
+  "slug": "im-backstroke",
+  "voice": "af_heart",
+  "fps": 30,
+  "segments": [
+    {"kind": "hook", "footage": "underwater.mp4", "trim": 1,
+     "vo": "Which stroke decides your medley?",
+     "title": "which stroke decides your medley?",
+     "sfx": [{"name": "splash", "at": 0}]},
+    {"kind": "kinetic", "ground": "night",
+     "vo": "Researchers looked at twenty-six international meets. Sixteen hundred forty-three swimmers.",
+     "words": ["26 meets", "1,643 swimmers"],
+     "sfx": [{"name": "whoosh", "each_word": true}]},
+    {"kind": "kinetic", "ground": "paper",
+     "vo": "In the two hundred medley, the backstroke leg lined up most with medalists' final times.",
+     "words": ["200 IM", "backstroke", "tracks the final time"],
+     "sfx": [{"name": "whoosh", "each_word": true}]},
+    {"kind": "proof",
+     "footage": [{"file": "freestyle.mp4", "trim": 2}, {"file": "slowmo-training.mp4", "trim": 1}, {"file": "top-view-lanes.mp4", "trim": 3}],
+     "vo": "So don't treat backstroke as the rest leg. Race it.",
+     "captions": ["don't treat backstroke", "as the rest leg.", "race it."]},
+    {"kind": "app", "screenshot": "progress-100-back.png",
+     "vo": "Log every split in LAPRO.",
+     "captions": ["log every split", "in lapro."], "note": "sample data",
+     "sfx": [{"name": "click", "at": 0.4}]},
+    {"kind": "end", "vo": "LAPRO. For swimmers who race.", "line": "for swimmers who race.", "url": "lapro.fit"}
+  ],
+  "music": {"asset": "music-mixkit-369.mp3", "start": 8, "volume": 0.16}
+}

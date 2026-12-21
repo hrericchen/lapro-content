@@ -79,5 +79,23 @@
     "creator": "Sounds Good by Michael Ramir C.",
     "licence": "Mixkit Stock Music Free License",
     "licence_url": "https://mixkit.co/license/#musicFree"
+  },
+  {
+    "asset": "music-mixkit-468.mp3",
+    "source_site": "Mixkit",
+    "page_url": "https://mixkit.co/free-stock-music/edm/",
+    "file_url": "https://assets.mixkit.co/music/468/468.mp3",
+    "creator": "Expressive Courage by Diego Nava",
+    "licence": "Mixkit Stock Music Free License",
+    "licence_url": "https://mixkit.co/license/#musicFree"
+  },
+  {
+    "asset": "music-mixkit-369.mp3",
+    "source_site": "Mixkit",
+    "page_url": "https://mixkit.co/free-stock-music/hip-hop/",
+    "file_url": "https://assets.mixkit.co/music/369/369.mp3",
+    "creator": "Need for speed by Arulo",
+    "licence": "Mixkit Stock Music Free License",
+    "licence_url": "https://mixkit.co/license/#musicFree"
   }
 ]

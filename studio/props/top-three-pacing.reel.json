@@ -1,0 +1,154 @@
+{
+  "fps": 30,
+  "durationInFrames": 653,
+  "segments": [
+    {
+      "kind": "hook",
+      "footage": "top-three-pacing/dive.mp4",
+      "trim": 15,
+      "title": "gold medalists sit in the top three for over 90% of the race.",
+      "from": 0,
+      "duration": 126,
+      "vo": "top-three-pacing/vo_0.wav",
+      "sfx": [
+        {
+          "src": "sfx/splash.wav",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "kind": "kinetic",
+      "ground": "night",
+      "words": [
+        {
+          "text": "161 elites",
+          "from": 0,
+          "duration": 44
+        },
+        {
+          "text": "stay close",
+          "from": 44,
+          "duration": 44
+        },
+        {
+          "text": "then win it",
+          "from": 88,
+          "duration": 48
+        }
+      ],
+      "from": 126,
+      "duration": 147,
+      "vo": "top-three-pacing/vo_1.wav",
+      "sfx": [
+        {
+          "src": "sfx/whoosh.wav",
+          "at": 0
+        },
+        {
+          "src": "sfx/whoosh.wav",
+          "at": 44
+        },
+        {
+          "src": "sfx/whoosh.wav",
+          "at": 88
+        }
+      ]
+    },
+    {
+      "kind": "proof",
+      "footage": [
+        {
+          "src": "top-three-pacing/top-view-lanes.mp4",
+          "trim": 180,
+          "from": 0,
+          "duration": 55
+        },
+        {
+          "src": "top-three-pacing/underwater.mp4",
+          "trim": 120,
+          "from": 55,
+          "duration": 55
+        },
+        {
+          "src": "top-three-pacing/slowmo-training.mp4",
+          "trim": 30,
+          "from": 110,
+          "duration": 55
+        },
+        {
+          "src": "top-three-pacing/freestyle.mp4",
+          "trim": 60,
+          "from": 165,
+          "duration": 57
+        }
+      ],
+      "captions": [
+        {
+          "text": "400 and 800 free,",
+          "from": 0,
+          "duration": 47
+        },
+        {
+          "text": "medalists aimed to hold",
+          "from": 47,
+          "duration": 64
+        },
+        {
+          "text": "a top three spot",
+          "from": 111,
+          "duration": 44
+        },
+        {
+          "text": "until the final 100.",
+          "from": 156,
+          "duration": 56
+        }
+      ],
+      "from": 273,
+      "duration": 222,
+      "vo": "top-three-pacing/vo_2.wav",
+      "sfx": []
+    },
+    {
+      "kind": "app",
+      "screenshot": "top-three-pacing/progress-100-back.png",
+      "captions": [
+        {
+          "text": "lapro keeps your",
+          "from": 0,
+          "duration": 27
+        },
+        {
+          "text": "race progress in one place.",
+          "from": 27,
+          "duration": 46
+        }
+      ],
+      "note": "sample data",
+      "from": 495,
+      "duration": 83,
+      "vo": "top-three-pacing/vo_3.wav",
+      "sfx": [
+        {
+          "src": "sfx/click.wav",
+          "at": 12
+        }
+      ]
+    },
+    {
+      "kind": "end",
+      "line": "for swimmers who race.",
+      "url": "lapro.fit",
+      "from": 578,
+      "duration": 75,
+      "vo": "top-three-pacing/vo_4.wav",
+      "sfx": []
+    }
+  ],
+  "music": {
+    "src": "top-three-pacing/music-mixkit-468.mp3",
+    "trimBefore": 0,
+    "volume": 0.16
+  }
+}

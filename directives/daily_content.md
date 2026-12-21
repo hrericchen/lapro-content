@@ -63,3 +63,5 @@ LAPRO users include swimmers aged 13–17. No body image, weight, diet, suppleme
 ## Learnings
 - 2026-12-19: Remotion's first `renderStill` can fail with CancelledError while Google fonts load; a rerun passes.
 - 2026-12-19: Kokoro reads lines at about 2.7 words/s. A 60-word script is about 22 s with padding.
+- 2026-12-21: WebFetch can't parse PDFs (returns raw bytes); the file is saved under the session's tool-results folder, and `pdftotext -layout` (on PATH in Git Bash) extracts it. Composio INSTAGRAM_* read tools may not be exposed in a scheduled session; note it in research.md rather than guessing.
+- 2026-12-21: carousel.json only supports slide kinds cover, stats, list, table, cta. For a no-CTA "save this" ending, use a final `list` slide.

@@ -1,0 +1,172 @@
+{
+  "fps": 30,
+  "durationInFrames": 672,
+  "segments": [
+    {
+      "kind": "hook",
+      "footage": "im-backstroke/underwater.mp4",
+      "trim": 30,
+      "title": "which stroke decides your medley?",
+      "from": 0,
+      "duration": 75,
+      "vo": "im-backstroke/vo_0.wav",
+      "sfx": [
+        {
+          "src": "sfx/splash.wav",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "kind": "kinetic",
+      "ground": "night",
+      "words": [
+        {
+          "text": "26 meets",
+          "from": 0,
+          "duration": 56
+        },
+        {
+          "text": "1,643 swimmers",
+          "from": 56,
+          "duration": 98
+        }
+      ],
+      "from": 75,
+      "duration": 165,
+      "vo": "im-backstroke/vo_1.wav",
+      "sfx": [
+        {
+          "src": "sfx/whoosh.wav",
+          "at": 0
+        },
+        {
+          "src": "sfx/whoosh.wav",
+          "at": 56
+        }
+      ]
+    },
+    {
+      "kind": "kinetic",
+      "ground": "paper",
+      "words": [
+        {
+          "text": "200 IM",
+          "from": 0,
+          "duration": 24
+        },
+        {
+          "text": "backstroke",
+          "from": 24,
+          "duration": 41
+        },
+        {
+          "text": "tracks the final time",
+          "from": 65,
+          "duration": 86
+        }
+      ],
+      "from": 240,
+      "duration": 162,
+      "vo": "im-backstroke/vo_2.wav",
+      "sfx": [
+        {
+          "src": "sfx/whoosh.wav",
+          "at": 0
+        },
+        {
+          "src": "sfx/whoosh.wav",
+          "at": 24
+        },
+        {
+          "src": "sfx/whoosh.wav",
+          "at": 65
+        }
+      ]
+    },
+    {
+      "kind": "proof",
+      "footage": [
+        {
+          "src": "im-backstroke/freestyle.mp4",
+          "trim": 60,
+          "from": 0,
+          "duration": 40
+        },
+        {
+          "src": "im-backstroke/slowmo-training.mp4",
+          "trim": 30,
+          "from": 40,
+          "duration": 40
+        },
+        {
+          "src": "im-backstroke/top-view-lanes.mp4",
+          "trim": 90,
+          "from": 80,
+          "duration": 40
+        }
+      ],
+      "captions": [
+        {
+          "text": "don't treat backstroke",
+          "from": 0,
+          "duration": 42
+        },
+        {
+          "text": "as the rest leg.",
+          "from": 42,
+          "duration": 31
+        },
+        {
+          "text": "race it.",
+          "from": 73,
+          "duration": 15
+        }
+      ],
+      "from": 402,
+      "duration": 120,
+      "vo": "im-backstroke/vo_3.wav",
+      "sfx": []
+    },
+    {
+      "kind": "app",
+      "screenshot": "im-backstroke/progress-100-back.png",
+      "captions": [
+        {
+          "text": "log every split",
+          "from": 0,
+          "duration": 32
+        },
+        {
+          "text": "in lapro.",
+          "from": 32,
+          "duration": 19
+        }
+      ],
+      "note": "sample data",
+      "from": 522,
+      "duration": 75,
+      "vo": "im-backstroke/vo_4.wav",
+      "sfx": [
+        {
+          "src": "sfx/click.wav",
+          "at": 12
+        }
+      ]
+    },
+    {
+      "kind": "end",
+      "line": "for swimmers who race.",
+      "url": "lapro.fit",
+      "from": 597,
+      "duration": 75,
+      "vo": "im-backstroke/vo_5.wav",
+      "sfx": []
+    }
+  ],
+  "music": {
+    "src": "im-backstroke/music-mixkit-369.mp3",
+    "trimBefore": 240,
+    "volume": 0.16
+  }
+}

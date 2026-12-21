@@ -1,0 +1,92 @@
+{
+  "type": "reel",
+  "slug": "top-three-pacing",
+  "voice": "af_heart",
+  "fps": 30,
+  "segments": [
+    {
+      "kind": "hook",
+      "footage": "dive.mp4",
+      "trim": 0.5,
+      "vo": "Gold medalists sit in the top three for over ninety percent of the race.",
+      "title": "gold medalists sit in the top three for over 90% of the race.",
+      "sfx": [
+        {
+          "name": "splash",
+          "at": 0
+        }
+      ]
+    },
+    {
+      "kind": "kinetic",
+      "ground": "night",
+      "vo": "A study of one hundred sixty-one elite swimmers. Stay close. Then win it.",
+      "words": [
+        "161 elites",
+        "stay close",
+        "then win it"
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "each_word": true
+        }
+      ]
+    },
+    {
+      "kind": "proof",
+      "footage": [
+        {
+          "file": "top-view-lanes.mp4",
+          "trim": 6
+        },
+        {
+          "file": "underwater.mp4",
+          "trim": 4
+        },
+        {
+          "file": "slowmo-training.mp4",
+          "trim": 1
+        },
+        {
+          "file": "freestyle.mp4",
+          "trim": 2
+        }
+      ],
+      "vo": "In the four hundred and eight hundred free, medalists aimed to hold a top three spot until the final one hundred meters.",
+      "captions": [
+        "400 and 800 free,",
+        "medalists aimed to hold",
+        "a top three spot",
+        "until the final 100."
+      ]
+    },
+    {
+      "kind": "app",
+      "screenshot": "progress-100-back.png",
+      "vo": "LAPRO keeps your race progress in one place.",
+      "captions": [
+        "lapro keeps your",
+        "race progress in one place."
+      ],
+      "note": "sample data",
+      "sfx": [
+        {
+          "name": "click",
+          "at": 0.4
+        }
+      ]
+    },
+    {
+      "kind": "end",
+      "vo": "LAPRO. For swimmers who race.",
+      "line": "for swimmers who race.",
+      "url": "lapro.fit"
+    }
+  ],
+  "music": {
+    "asset": "music-mixkit-468.mp3",
+    "start": 0,
+    "volume": 0.16
+  }
+}
